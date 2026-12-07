@@ -4,8 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="EE公式图谱" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="theme-color" content="#FAF9F6" />
+  <meta name="theme-color" content="#4F46E5" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
   <meta name="description" content="电气工程、量子信息与人工智能公式演化图谱（43个核心公式 × 43个互动实验画布 × 7个实验室），手机端三卷合一单文件版。" />
   <title>EE & AI 公式图谱 · 手机三卷合一版</title>
   <style>
@@ -8105,6 +8109,13 @@ window.EE_LABS = (() => {
 
   </script>
   <script>
+    // Register Offline PWA Service Worker (https / localhost only; never errors on file://)
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () {});
+      });
+    }
+
     // Non-blocking optional KaTeX enhancement (never blocks offline/WeChat load)
     window.addEventListener('load', function () {
       var css = document.createElement('link');
