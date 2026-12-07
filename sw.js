@@ -1,15 +1,16 @@
 /* ============================================================
-   EE & AI Formula Atlas — Offline PWA Service Worker
+   EE & AI Formula Atlas — Offline PWA Service Worker (v2)
    ============================================================ */
 
-const CACHE_NAME = 'ee-atlas-mobile-v1';
+const CACHE_NAME = 'ee-atlas-mobile-v2';
 const CORE_ASSETS = [
   './',
   './index.html',
-  './manifest.json',
-  './icon.svg',
-  './icon-192.png',
-  './icon-512.png'
+  './manifest.json?v=2',
+  './icon.svg?v=2',
+  './icon-192.png?v=2',
+  './icon-512.png?v=2',
+  './icon-192.png'
 ];
 
 self.addEventListener('install', (event) => {

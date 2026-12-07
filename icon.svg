@@ -1,11 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <defs>
-    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#4F46E5"/>
-      <stop offset="100%" stop-color="#E11D48"/>
+    <radialGradient id="bg" cx="50%" cy="50%" r="65%">
+      <stop offset="0%" stop-color="#1D2B64"/>
+      <stop offset="55%" stop-color="#111333"/>
+      <stop offset="100%" stop-color="#090D1E"/>
+    </radialGradient>
+    <linearGradient id="prism" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="wave" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0"/>
+      <stop offset="30%" stop-color="#FBBF24"/>
+      <stop offset="70%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
     </linearGradient>
   </defs>
-  <rect width="512" height="512" rx="112" fill="url(#g)"/>
-  <polygon points="124,154 388,154 256,386" fill="none" stroke="#FFFFFF" stroke-width="34" stroke-linejoin="round"/>
-  <line x1="124" y1="154" x2="388" y2="154" stroke="#FFFFFF" stroke-width="44" stroke-linecap="round"/>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <ellipse cx="256" cy="252" rx="168" ry="74" transform="rotate(32 256 252)" fill="none" stroke="#38BDF8" stroke-width="5" stroke-opacity="0.82"/>
+  <ellipse cx="256" cy="252" rx="168" ry="74" transform="rotate(-32 256 252)" fill="none" stroke="#F472B6" stroke-width="5" stroke-opacity="0.82"/>
+  <path d="M58 256 Q102 256 124 226 T186 256 T248 256 T310 256 T372 256 T454 256" fill="none" stroke="url(#wave)" stroke-width="5" stroke-linecap="round"/>
+  <polygon points="154,178 358,178 256,356" fill="none" stroke="url(#prism)" stroke-width="26" stroke-linejoin="round"/>
+  <circle cx="154" cy="178" r="7" fill="#E0F2FE"/>
+  <circle cx="358" cy="178" r="7" fill="#E0F2FE"/>
+  <circle cx="256" cy="356" r="7" fill="#E0F2FE"/>
 </svg>
