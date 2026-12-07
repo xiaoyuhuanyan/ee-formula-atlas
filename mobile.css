@@ -1,0 +1,919 @@
+/* ============================================================
+   Electrical Engineering Formula Atlas — Mobile-First Edition
+   ============================================================ */
+
+:root {
+  --bg: #FAF9F6;
+  --bg-elevated: #FFFFFF;
+  --bg-muted: #F3F1EC;
+  --bg-subtle: #EAE7E0;
+  --text: #18181B;
+  --text-secondary: #52525B;
+  --text-muted: #71717A;
+  --border: #E4E2DC;
+  --border-strong: #D0CEC5;
+  --shadow-sm: 0 1px 2px rgba(24, 24, 27, 0.05);
+  --shadow-md: 0 6px 18px rgba(24, 24, 27, 0.08);
+  --shadow-lg: 0 14px 36px rgba(24, 24, 27, 0.16);
+
+  --math: #4F46E5;
+  --math-bg: rgba(79, 70, 229, 0.10);
+  --math-border: rgba(79, 70, 229, 0.28);
+
+  --physics: #0D9488;
+  --physics-bg: rgba(13, 148, 136, 0.10);
+  --physics-border: rgba(13, 148, 136, 0.28);
+
+  --circuits: #D97706;
+  --circuits-bg: rgba(217, 119, 6, 0.10);
+  --circuits-border: rgba(217, 119, 6, 0.30);
+
+  --em: #E11D48;
+  --em-bg: rgba(225, 29, 72, 0.10);
+  --em-border: rgba(225, 29, 72, 0.28);
+
+  --canvas-bg: #FCFBF9;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, Menlo, monospace;
+  --font-serif: "Georgia", "Times New Roman", "Songti SC", serif;
+}
+
+[data-theme="dark"] {
+  --bg: #0D1117;
+  --bg-elevated: #161B22;
+  --bg-muted: #1D232C;
+  --bg-subtle: #252C37;
+  --text: #E6EDF3;
+  --text-secondary: #A9B4C2;
+  --text-muted: #7D8590;
+  --border: #2B333E;
+  --border-strong: #3B4554;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 8px 22px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.6);
+
+  --math: #818CF8;
+  --math-bg: rgba(129, 140, 248, 0.14);
+  --math-border: rgba(129, 140, 248, 0.35);
+
+  --physics: #2DD4BF;
+  --physics-bg: rgba(45, 212, 191, 0.14);
+  --physics-border: rgba(45, 212, 191, 0.35);
+
+  --circuits: #FBBF24;
+  --circuits-bg: rgba(251, 191, 36, 0.14);
+  --circuits-border: rgba(251, 191, 36, 0.35);
+
+  --em: #FB7185;
+  --em-bg: rgba(251, 113, 133, 0.14);
+  --em-border: rgba(251, 113, 133, 0.35);
+
+  --canvas-bg: #10151C;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+body {
+  padding-bottom: calc(74px + env(safe-area-inset-bottom));
+}
+
+/* ---------- Sticky Mobile App Top Bar ---------- */
+.app-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  padding: calc(8px + env(safe-area-inset-top)) 14px 10px;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.app-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 0.98rem;
+  letter-spacing: -0.01em;
+}
+
+.brand-mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--math), var(--em));
+  color: #fff;
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.icon-btn {
+  min-width: 36px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: inherit;
+}
+
+.vol-seg {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 3px;
+  border-radius: 11px;
+  background: var(--bg-muted);
+  border: 1px solid var(--border);
+}
+
+.vol-seg-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 6px 4px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: inherit;
+  white-space: nowrap;
+}
+
+.vol-seg-btn.active {
+  background: var(--text);
+  color: var(--bg);
+}
+
+/* ---------- Global Cross-Volume Search Drawer ---------- */
+.search-drawer {
+  display: none;
+  margin-top: 8px;
+}
+
+.search-drawer.open {
+  display: block;
+}
+
+.search-input-mobile {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  color: var(--text);
+  font-size: 0.92rem;
+  font-family: inherit;
+}
+
+.search-results {
+  margin-top: 8px;
+  max-height: 55vh;
+  overflow-y: auto;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-lg);
+}
+
+.search-result-item {
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.search-result-item:last-child {
+  border-bottom: none;
+}
+
+.search-result-meta {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+/* ---------- Main Container ---------- */
+.app-main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 12px 12px 24px;
+}
+
+.vol-banner {
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  margin-bottom: 12px;
+  box-shadow: var(--shadow-sm);
+}
+
+.vol-banner-kicker {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+
+.vol-banner h1 {
+  margin: 0 0 4px;
+  font-size: 1.15rem;
+  line-height: 1.3;
+}
+
+.vol-banner p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+/* ---------- Filter Chips Row ---------- */
+.filter-scroll {
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  padding: 2px 0 10px;
+  scrollbar-width: none;
+}
+
+.filter-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.filter-pill {
+  flex: 0 0 auto;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.filter-pill.active {
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
+}
+
+.filter-pill[data-domain="math"].active { background: var(--math); border-color: var(--math); color: #fff; }
+.filter-pill[data-domain="physics"].active { background: var(--physics); border-color: var(--physics); color: #fff; }
+.filter-pill[data-domain="circuits"].active { background: var(--circuits); border-color: var(--circuits); color: #fff; }
+.filter-pill[data-domain="em"].active { background: var(--em); border-color: var(--em); color: #fff; }
+
+/* ---------- Formula Cards (Mobile Single-Column) ---------- */
+.cards-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.formula-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  scroll-margin-top: 112px;
+  touch-action: pan-y;
+}
+
+.formula-card.pulse-highlight {
+  animation: cardPulse 1.5s ease;
+}
+
+@keyframes cardPulse {
+  0% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.55); border-color: var(--math); }
+  60% { box-shadow: 0 0 0 10px rgba(79, 70, 229, 0); border-color: var(--math); }
+  100% { box-shadow: var(--shadow-sm); }
+}
+
+.card-accent-bar {
+  height: 4px;
+  width: 100%;
+}
+
+.domain-math .card-accent-bar { background: var(--math); }
+.domain-physics .card-accent-bar { background: var(--physics); }
+.domain-circuits .card-accent-bar { background: var(--circuits); }
+.domain-em .card-accent-bar { background: var(--em); }
+
+.card-inner {
+  padding: 14px;
+}
+
+.card-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.domain-badge, .year-badge, .course-tag {
+  font-size: 0.72rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.domain-badge { font-weight: 700; }
+.domain-math .domain-badge { background: var(--math-bg); color: var(--math); border: 1px solid var(--math-border); }
+.domain-physics .domain-badge { background: var(--physics-bg); color: var(--physics); border: 1px solid var(--physics-border); }
+.domain-circuits .domain-badge { background: var(--circuits-bg); color: var(--circuits); border: 1px solid var(--circuits-border); }
+.domain-em .domain-badge { background: var(--em-bg); color: var(--em); border: 1px solid var(--em-border); }
+
+.year-badge {
+  font-family: var(--font-mono);
+  background: var(--bg-muted);
+  color: var(--text-muted);
+  border-radius: 6px;
+}
+
+.course-tag {
+  background: var(--bg-muted);
+  color: var(--text-secondary);
+  border-radius: 6px;
+}
+
+.card-title {
+  margin: 0 0 3px;
+  font-size: 1.08rem;
+  line-height: 1.35;
+}
+
+.card-scientists {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.formula-box {
+  padding: 12px 10px;
+  border-radius: var(--radius-md);
+  background: var(--bg-muted);
+  border: 1px solid var(--border);
+  margin-bottom: 10px;
+  overflow-x: auto;
+  text-align: center;
+  font-size: 0.98rem;
+}
+
+.fallback-math {
+  font-family: var(--font-serif);
+  font-size: 1.04rem;
+}
+
+.plain-box {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border-left: 3.5px solid var(--circuits);
+  background: var(--circuits-bg);
+  font-size: 0.88rem;
+  margin-bottom: 10px;
+}
+
+/* ---------- Visualizer Panel (Mobile Touch Optimized) ---------- */
+.viz-panel {
+  background: var(--canvas-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 10px;
+  margin-bottom: 12px;
+}
+
+.viz-header {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 8px;
+}
+
+.viz-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.viz-readout {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.viz-canvas-wrap {
+  width: 100%;
+  height: 225px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+}
+
+.viz-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#labB-splane, #labF-heat {
+  touch-action: none;
+}
+
+.viz-controls, .lab-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+}
+
+.ctrl-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 36px;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.ctrl-item input[type="range"] {
+  flex: 1;
+  min-width: 110px;
+  height: 32px;
+  accent-color: var(--math);
+  cursor: pointer;
+}
+
+.ctrl-item input[type="range"]::-webkit-slider-thumb {
+  width: 22px;
+  height: 22px;
+}
+
+.ctrl-val {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  min-width: 44px;
+  text-align: right;
+  color: var(--text);
+}
+
+.seg-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.seg-btn {
+  padding: 7px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.seg-btn.active {
+  background: var(--math);
+  border-color: var(--math);
+  color: #fff;
+  font-weight: 600;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 7px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text);
+  font-size: 0.83rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.btn-primary {
+  background: var(--math);
+  border-color: var(--math);
+  color: #fff;
+}
+
+.history-box {
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  margin-bottom: 10px;
+}
+
+.derivation-details {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-muted);
+  margin-bottom: 10px;
+}
+
+.derivation-summary {
+  padding: 10px 12px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+}
+
+.derivation-summary::after {
+  content: "展开推导 ▾";
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.derivation-details[open] .derivation-summary::after {
+  content: "收起推导 ▴";
+}
+
+.derivation-content {
+  padding: 10px 12px;
+  border-top: 1px solid var(--border);
+  background: var(--bg-elevated);
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+.lineage-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lineage-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.lineage-label {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.link-chip {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-muted);
+  color: var(--text);
+  font-size: 0.76rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  font-family: inherit;
+}
+
+.link-chip.portal {
+  border-style: dashed;
+  border-color: var(--physics-border);
+  background: var(--physics-bg);
+  color: var(--physics);
+}
+
+/* ---------- Mobile Vertical Chronological Timeline (2-Col Staggered DAG) ---------- */
+.m-panel {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.m-panel-head {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-muted);
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.m-tl-wrap {
+  width: 100%;
+  background: var(--canvas-bg);
+  padding: 8px 4px;
+}
+
+.m-tl-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+}
+
+.tl-edge {
+  fill: none;
+  stroke: var(--border-strong);
+  stroke-width: 1.4;
+  pointer-events: none;
+}
+
+.tl-edge.active-in {
+  stroke: var(--math);
+  stroke-width: 2.4;
+}
+
+.tl-edge.active-out {
+  stroke: var(--em);
+  stroke-width: 2.4;
+}
+
+.tl-edge.dimmed {
+  opacity: 0.16;
+}
+
+.tl-node {
+  cursor: pointer;
+}
+
+.tl-node.dimmed {
+  opacity: 0.28;
+}
+
+/* ---------- Mobile Constellation Graph Scrollable Container ---------- */
+.m-graph-scroll {
+  width: 100%;
+  overflow-x: auto;
+  background: var(--canvas-bg);
+  -webkit-overflow-scrolling: touch;
+}
+
+.graph-svg {
+  display: block;
+  width: 820px;
+  height: auto;
+}
+
+.graph-edge {
+  fill: none;
+  stroke: var(--border-strong);
+  stroke-width: 1.6;
+}
+
+.graph-edge.active-in { stroke: var(--math); stroke-width: 2.6; }
+.graph-edge.active-out { stroke: var(--em); stroke-width: 2.6; }
+.graph-edge.dimmed { opacity: 0.15; }
+.graph-node.dimmed { opacity: 0.25; }
+
+/* ---------- Labs Stack ---------- */
+.lab-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 14px;
+  margin-bottom: 16px;
+}
+
+.lab-title {
+  margin: 0 0 4px;
+  font-size: 1.04rem;
+}
+
+.lab-sub {
+  margin: 0 0 10px;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.lab-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.lab-grid-2, .lab-grid-3 {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lab-pane {
+  background: var(--canvas-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 10px;
+}
+
+.lab-pane-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.lab-canvas-box {
+  height: 215px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+}
+
+/* ---------- Bottom Sheet Drawer (Replaces Hover on Mobile) ---------- */
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.42);
+  z-index: 70;
+  display: none;
+}
+
+.sheet-backdrop.open {
+  display: block;
+}
+
+.bottom-sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 80;
+  background: var(--bg-elevated);
+  border-top-left-radius: 18px;
+  border-top-right-radius: 18px;
+  border-top: 1px solid var(--border);
+  box-shadow: var(--shadow-lg);
+  padding: 12px 16px calc(18px + env(safe-area-inset-bottom));
+  transform: translateY(105%);
+  transition: transform 0.22s ease;
+  max-height: 75vh;
+  overflow-y: auto;
+}
+
+.bottom-sheet.open {
+  transform: translateY(0);
+}
+
+.sheet-handle {
+  width: 38px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--border-strong);
+  margin: 0 auto 10px;
+}
+
+.sheet-title {
+  margin: 0 0 4px;
+  font-size: 1.02rem;
+}
+
+.sheet-sub {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.sheet-section {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  margin-bottom: 10px;
+}
+
+.sheet-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.sheet-actions .btn {
+  flex: 1;
+}
+
+/* ---------- Fixed Bottom Tab Bar ---------- */
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: color-mix(in srgb, var(--bg-elevated) 95%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.bnav-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  height: 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.bnav-icon {
+  font-size: 1.12rem;
+  line-height: 1;
+}
+
+.bnav-btn.active {
+  color: var(--math);
+}
+
+/* ---------- Floating Back Breadcrumb ---------- */
+.back-float {
+  position: fixed;
+  right: 14px;
+  bottom: calc(68px + env(safe-area-inset-bottom));
+  z-index: 55;
+  display: none;
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: var(--text);
+  color: var(--bg);
+  border: none;
+  box-shadow: var(--shadow-lg);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.back-float.visible {
+  display: inline-flex;
+}
